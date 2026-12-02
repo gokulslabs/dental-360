@@ -8,6 +8,7 @@ import { nitro } from "nitro/vite";
 // and Vercel output when NITRO_PRESET=vercel or the Vercel environment is present.
 export default defineConfig({
   resolve: { tsconfigPaths: true },
+  build: { assetsDir: "dental360-assets" },
   plugins: [
     tanstackStart({
       server: { entry: "server" },

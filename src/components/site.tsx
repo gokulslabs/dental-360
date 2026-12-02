@@ -417,6 +417,9 @@ export function Appointment({ initialTreatment }: { initialTreatment?: string } 
           <p className="eyebrow">Appointments</p>
           <h1 className="display mt-6 text-4xl md:text-5xl">Ready to take the next step?</h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Share a few details. We’ll open WhatsApp with your request filled in — send that message and the clinic will confirm your visit.</p>
+          <a href="/book" className="mt-6 inline-flex items-center gap-2 bg-ink px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-foreground hover:bg-primary">
+            Check availability and book online <ArrowRight className="h-4 w-4" />
+          </a>
           <div className="mt-10 space-y-3 text-sm">
             <a href={clinic.phoneHref} className="flex min-h-11 items-center gap-3"><Phone className="h-4 w-4 text-primary" /> {clinic.phone}</a>
             <a href={whatsappLink()} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-3"><MessageCircle className="h-4 w-4 text-primary" /> Chat on WhatsApp</a>
@@ -486,7 +489,10 @@ export function Footer() {
         </div>
         <div>
           <p className="text-xs tracking-[0.18em] text-ink-foreground/50 uppercase">Navigate</p>
-          <ul className="mt-5 space-y-2 text-sm">{nav.map(([l, h]) => <li key={l}><Link to={h} className="hover:text-primary">{l}</Link></li>)}</ul>
+          <ul className="mt-5 space-y-2 text-sm">
+            {nav.map(([l, h]) => <li key={l}><Link to={h} className="hover:text-primary">{l}</Link></li>)}
+            <li><a href="/practice" className="hover:text-primary">Staff sign-in</a></li>
+          </ul>
         </div>
         <div>
           <p className="text-xs tracking-[0.18em] text-ink-foreground/50 uppercase">Treatments</p>

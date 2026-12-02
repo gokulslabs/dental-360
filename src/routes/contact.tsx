@@ -7,7 +7,9 @@ const description = "Book an affordable dental appointment in Vellore at Dental 
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>) => ({
-    treatment: typeof search.treatment === "string" && search.treatment.length > 0 ? search.treatment : undefined,
+    ...(typeof search["treatment"] === "string" && search["treatment"].length > 0
+      ? { treatment: search["treatment"] }
+      : {}),
   }),
   head: () => pageHead("/contact", title, description),
   component: Page,
@@ -17,7 +19,7 @@ function Page() {
   const { treatment } = Route.useSearch();
   return (
     <SiteShell>
-      <Appointment initialTreatment={treatment} />
+      <Appointment {...(treatment ? { initialTreatment: treatment } : {})} />
       <Contact />
     </SiteShell>
   );
